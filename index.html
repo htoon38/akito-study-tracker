@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+  content="width=device-width, initial-scale=1.0">
+
+  <title>Akito Study Timetable</title>
+  <!-- FAVICON -->
+
+  <link
+
+  rel="icon"
+
+  type="image/png"
+
+  href="Akito.png">
+
+  <!-- CSS -->
+  <link rel="stylesheet"
+  href="style.css">
+
+  <!-- Google Font -->
+  <link rel="preconnect"
+  href="https://fonts.googleapis.com">
+
+  <link rel="preconnect"
+  href="https://fonts.gstatic.com"
+  crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+  rel="stylesheet">
+
+</head>
+
+<body>
+
+  <!-- =========================
+       BACKGROUND GLOW
+  ========================== -->
+
+  <div class="bg1"></div>
+  <div class="bg2"></div>
+
+  <!-- =========================
+       MAIN CARD
+  ========================== -->
+
+  <div class="card">
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <div class="header">
+
+      <!-- LOGO -->
+      <img
+      src="Akito.png"
+      alt="Logo"
+      class="logo">
+
+      <!-- TITLE -->
+      <h1>
+        AKITO Study Timetable Note
+      </h1>
+
+      <!-- SUBTITLE -->
+      <p class="subtitle">
+        Track your learning progress 🚀
+      </p>
+
+    </div>
+
+    <!-- =========================
+         DATE & CLOCK
+    ========================== -->
+
+    <div class="date-box">
+
+      <h2 id="greeting">
+        Hello 👋
+      </h2>
+
+      <h1 id="clock">
+        00:00:00
+      </h1>
+
+      <p id="currentDate">
+        Loading Date...
+      </p>
+
+    </div>
+
+    <!-- =========================
+         INPUT SECTION
+    ========================== -->
+
+    <div class="input-grid">
+
+      <!-- Subject -->
+      <div class="input-group">
+
+        <label>
+          Subject 📚
+        </label>
+
+        <input
+        type="text"
+        id="subject"
+        placeholder="Example : JLPT N3">
+
+      </div>
+
+      <!-- Hours -->
+      <div class="input-group">
+
+        <label>
+          Study Hours ⏱
+        </label>
+
+        <input
+        type="number"
+        id="hours"
+        placeholder="Example : 3">
+
+      </div>
+
+    </div>
+
+    <!-- =========================
+         SAVE BUTTON
+    ========================== -->
+
+    <button onclick="saveStudy()">
+
+      Save Progress 🚀
+
+    </button>
+
+    <!-- =========================
+         RESULT
+    ========================== -->
+
+    <div class="result-box">
+
+      <h2 id="studyText">
+
+        No Study Yet
+
+      </h2>
+
+      <!-- Progress -->
+
+      <div class="progress-area">
+
+        <div class="progress-bar">
+
+          <div class="progress"
+          id="progress"></div>
+
+        </div>
+
+        <p id="percent">
+
+          0%
+
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- =========================
+         STATS
+    ========================== -->
+
+    <div class="stats">
+
+      <!-- Total Study -->
+
+      <div class="stat-card">
+
+        <h3>
+          Total Study 📖
+        </h3>
+
+        <p id="totalStudy">
+
+          0 Hours
+
+        </p>
+
+      </div>
+
+      <!-- Level -->
+
+      <div class="stat-card">
+
+        <h3>
+          Current Level 🏆
+        </h3>
+
+        <p id="level">
+
+          Beginner
+
+        </p>
+
+      </div>
+
+      <!-- Goal -->
+
+      <div class="stat-card">
+
+        <h3>
+          Daily Goal 🎯
+        </h3>
+
+        <p id="goalText">
+
+          0 / 5 Hours
+
+        </p>
+
+      </div>
+
+      <!-- XP -->
+
+      <div class="stat-card">
+
+        <h3>
+          XP Points ⚡
+        </h3>
+
+        <p id="xp">
+
+          0 XP
+
+        </p>
+
+      </div>
+
+      <!-- Streak -->
+
+      <div class="stat-card">
+
+        <h3>
+          Study Streak 🔥
+        </h3>
+
+        <p id="streak">
+
+          0 Days
+
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- =========================
+         MOTIVATION QUOTE
+    ========================== -->
+
+    <div class="quote-box">
+
+      <h2 id="quote">
+
+        "Study hard today for a better tomorrow 🚀"
+
+      </h2>
+
+    </div>
+
+    <!-- =========================
+         BUTTON GROUP
+    ========================== -->
+
+    <div class="button-group">
+
+      <!-- Theme -->
+
+      <button onclick="toggleTheme()">
+
+        🌙 Dark / Light
+
+      </button>
+
+      <!-- Reset -->
+
+      <button onclick="resetData()">
+
+        🗑 Reset Data
+
+      </button>
+
+    </div>
+
+    <!-- =========================
+         HEATMAP
+    ========================== -->
+
+    <div class="heatmap-box">
+
+      <h2>
+        Study Heatmap 🔥
+      </h2>
+
+      <div id="heatmap">
+
+      </div>
+
+    </div>
+
+    <!-- =========================
+         WEEKLY CHART
+    ========================== -->
+
+    <div class="chart-box">
+
+      <h2>
+        Weekly Progress 📊
+      </h2>
+
+      <canvas id="studyChart"></canvas>
+
+    </div>
+
+    <!-- =========================
+         HISTORY
+    ========================== -->
+
+    <div class="history-box">
+
+      <h2>
+        Study History 📚
+      </h2>
+
+      <div id="historyList">
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- =========================
+       CHART JS
+  ========================== -->
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- =========================
+       JAVASCRIPT
+  ========================== -->
+
+  <script src="script.js"></script>
+
+</body>
+</html>
